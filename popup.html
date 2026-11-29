@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WIND IT UP</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="brand-copy">
+        <div class="brand-name">WIND IT UP<span>.</span></div>
+        <div class="brand-tag">A sharper way to search</div>
+      </div>
+      <div class="status-dot" title="Ready"></div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">WHAT ARE WE LOOKING FOR?</p>
+      <h1>Find your<br><em>next thing.</em></h1>
+    </section>
+
+    <form id="search-form">
+      <label class="sr-only" for="query">Search the web</label>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="query" name="query" type="search" placeholder="Search anything..." autocomplete="off" autofocus required>
+        <kbd>/</kbd>
+      </div>
+      <div class="modes" role="group" aria-label="Search category">
+        <button type="button" class="mode active" data-mode="web">Web</button>
+        <button type="button" class="mode" data-mode="images">Images</button>
+        <button type="button" class="mode" data-mode="news">News</button>
+        <button type="button" class="mode" data-mode="videos">Videos</button>
+        <button type="button" class="mode" data-mode="maps">Maps</button>
+      </div>
+      <button class="search-button" type="submit">Search <span aria-hidden="true">↗</span></button>
+    </form>
+
+    <section class="quick">
+      <div class="section-label">QUICK START <span>↘</span></div>
+      <div class="chips">
+        <button type="button" class="chip" data-query="Today's top stories" data-mode="news">Top stories</button>
+        <button type="button" class="chip" data-query="Beautiful places to explore" data-mode="images">Visual inspiration</button>
+        <button type="button" class="chip" data-query="Interesting things to learn">Learn something</button>
+      </div>
+    </section>
+
+    <footer>
+      <span>BUILT TO FIND WHAT'S NEXT.</span>
+      <span class="provider">SEARCH POWERED BY DUCKDUCKGO · MAPS BY GOOGLE</span>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
