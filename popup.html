@@ -1,28 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WIND IT UP</title>
-  <link rel="stylesheet" href="popup.css">
+<meta charset="UTF-8">
+<title>WIND IT UP</title>
+<style>
+body {
+  width: 340px;
+  padding: 22px;
+  margin: 0;
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { letter-spacing: 4px; }
+h1 span { color: #54d6ff; }
+p { color: #aab8d0; }
+input {
+  width: 90%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #39445e;
+  background: #151e33;
+  color: white;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #182943;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #245071; }
+</style>
 </head>
 <body>
-  <main class="shell">
-    <header><div class="mark">✦</div><div><h1>WIND IT UP</h1><p>Find what moves you.</p></div></header>
-    <form id="searchForm">
-      <input id="query" type="search" placeholder="Search the web..." autocomplete="off" autofocus>
-      <button type="submit">Search ↗</button>
-    </form>
-    <nav aria-label="Search type">
-      <button class="mode active" data-mode="web">Web</button>
-      <button class="mode" data-mode="images">Images</button>
-      <button class="mode" data-mode="news">News</button>
-      <button class="mode" data-mode="videos">Videos</button>
-      <button class="mode" data-mode="maps">Maps</button>
-    </nav>
-    <p class="hint">Tip: type <b>wind</b> + Space in Chrome's address bar to search.</p>
-    <footer>Search powered by DuckDuckGo · Maps by Google</footer>
-  </main>
-  <script src="popup.js"></script>
+<h1>WIND <span>IT UP</span></h1>
+<p>YOUR SEARCH. YOUR DISCOVERY.</p>
+
+<input id="query" placeholder="What are you looking for?">
+
+<button data-category="images">IMAGE SEARCH</button>
+<button data-category="maps">MAP SEARCH</button>
+<button data-category="books">BOOK SEARCH</button>
+
+<script src="popup.js"></script>
 </body>
 </html>
