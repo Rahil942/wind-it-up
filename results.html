@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WIND IT UP — Search</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #081321;
+      color: white;
+    }
+
+    header {
+      padding: 24px 7%;
+      background: #101f33;
+      border-bottom: 1px solid #263b55;
+    }
+
+    h1 { margin: 0; font-size: 30px; }
+    header p { color: #a9bdd3; }
+
+    main {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .searchbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #52657b;
+      background: #15263b;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 15px 22px;
+      border: 0;
+      border-radius: 10px;
+      background: #2477e8;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #status { color: #b9c9dc; }
+
+    #results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .result-card {
+      padding: 15px;
+      background: #14243a;
+      border: 1px solid #293e58;
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-card img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #0a1422;
+    }
+
+    .result-card a {
+      color: #8fc1ff;
+      text-decoration: none;
+    }
+
+    .result-card p { color: #c0cede; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WIND IT UP</h1>
+    <p>Your search. Your discovery.</p>
+  </header>
+
+  <main>
+    <h2 id="category">SEARCH</h2>
+
+    <form id="searchForm" class="searchbar">
+      <input id="query" type="search" placeholder="Search here..." required>
+      <button type="submit">SEARCH</button>
+    </form>
+
+    <p id="status">Getting your results ready...</p>
+    <section id="results"></section>
+  </main>
+
+  <script src="results.js"></script>n
+</body>
+</html>
