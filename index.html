@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081321">
+<title>WIND IT UP — Search</title>
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#14243a;--line:#293e58;--muted:#a9bdd3;--blue:#2477e8;--cyan:#54d6ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#142b46 0,#081321 55%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:28px 18px 18px;text-align:center}
+h1{margin:0;font-size:clamp(27px,7vw,40px);letter-spacing:3px}
+h1 span{color:var(--cyan)}
+header p{margin:9px 0 0;color:var(--muted)}
+main{width:min(900px,100%);margin:0 auto;padding:12px 16px 40px}
+.panel{background:#101f33;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 35px #0004}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tab{border:1px solid #38516d;background:#15263b;color:#dbeafe;border-radius:12px;padding:13px 5px;font-weight:700;font-size:13px}
+.tab[aria-pressed=true]{background:#1d5da8;border-color:#54d6ff;color:white}
+.searchrow{display:flex;gap:9px}
+input{width:100%;min-width:0;padding:15px;border:1px solid #52657b;border-radius:12px;background:#0b1728;color:white;font-size:16px}
+button{cursor:pointer}
+.search{border:0;border-radius:12px;background:var(--blue);color:white;font-weight:700;padding:0 20px}
+#status{color:var(--muted);min-height:24px;margin:18px 2px 12px}
+#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;overflow-wrap:anywhere}
+.card img{width:100%;height:170px;object-fit:contain;background:#091522;border-radius:9px}
+.card h3{font-size:16px;margin:11px 0 7px}
+.card p{font-size:13px;line-height:1.45;color:#c0cede}
+.card a{display:inline-block;margin-top:5px;color:#8fc1ff;text-decoration:none;font-weight:700}
+footer{text-align:center;color:#8196ad;font-size:12px;padding:22px}
+@media(max-width:520px){header{padding-top:23px}.panel{padding:13px}.searchrow{flex-direction:column}.search{padding:14px}.tab{font-size:11px;padding:12px 2px}#results{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>WIND <span>IT UP</span></h1><p>YOUR SEARCH. YOUR DISCOVERY.</p></header>
+<main><section class="panel">
+<div class="tabs" role="group" aria-label="Search category">
+<button class="tab" data-category="images" aria-pressed="true">IMAGE SEARCH</button>
+<button class="tab" data-category="maps" aria-pressed="false">MAP SEARCH</button>
+<button class="tab" data-category="books" aria-pressed="false">BOOK SEARCH</button>
+</div>
+<form id="form" class="searchrow">
+<input id="query" type="search" placeholder="What are you looking for?" autocomplete="off" required>
+<button class="search" type="submit">SEARCH</button>
+</form>
+<p id="status" aria-live="polite">Choose a search type and enter something to discover.</p>
+<section id="results"></section>
+</section><footer>Search powered by Wikimedia Commons · OpenStreetMap · Open Library</footer></main>
+<script>
+let category="images";
+const input=document.getElementById("query"), results=document.getElementById("results"), status=document.getElementById("status");
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+ category=b.dataset.category;
+ document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ results.replaceChildren();status.textContent="Search "+category+" by entering a word or name.";
+}));
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();search(input.value.trim())});
+function card(title,desc,url,img){
+ const el=document.createElement("article");el.className="card";
+ if(img){const image=document.createElement("img");image.src=img;image.alt=title;image.loading="lazy";el.append(image)}
+ const h=document.createElement("h3");h.textContent=title;
+ const p=document.createElement("p");p.textContent=desc||"";
+ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Explore →";
+ el.append(h,p,a);results.append(el);
+}
+async function search(q){
+ if(!q)return;results.replaceChildren();status.textContent="Searching…";
+ try{
+  if(category==="images"){
+   const u="https://commons.wikimedia.org/w/api.php?"+new URLSearchParams({action:"query",generator:"search",gsrsearch:q,gsrnamespace:"6",gsrlimit:"15",prop:"imageinfo",iiprop:"url",iiurlwidth:"500",format:"json",origin:"*"});
+   const d=await(await fetch(u)).json();const pages=Object.values(d.query?.pages||{});
+   pages.forEach(x=>{const i=x.imageinfo?.[0];if(i)card(x.title,"Image from Wikimedia Commons","https://commons.wikimedia.org/wiki/"+encodeURIComponent(x.title.replaceAll(" ","_")),i.thumburl||i.url)});
+   status.textContent=pages.length?pages.length+" image results found.":"No images found.";
+  }else if(category==="books"){
+   const u="https://openlibrary.org/search.json?"+new URLSearchParams({q,limit:"15"});
+   const d=await(await fetch(u)).json();(d.docs||[]).forEach(b=>card(b.title||"Untitled","Author: "+(b.author_name||["Unknown"]).join(", ")+" · First published: "+(b.first_publish_year||"Unknown"),"https://openlibrary.org"+b.key,b.cover_i?"https://covers.openlibrary.org/b/id/"+b.cover_i+"-M.jpg":null));
+   status.textContent=d.docs?.length?d.docs.length+" books found.":"No books found.";
+  }else{
+   const u="https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q,format:"jsonv2",limit:"15"});
+   const d=await(await fetch(u)).json();d.forEach(p=>card(p.display_name.split(",")[0],p.display_name,`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=15/${p.lat}/${p.lon}`));
+   status.textContent=d.length?d.length+" places found.":"No places found.";
+  }
+ }catch(err){status.textContent="Search could not load. Check your internet connection and try again."}
+}
+</script>
+</body></html>
